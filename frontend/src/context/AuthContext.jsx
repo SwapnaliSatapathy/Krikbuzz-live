@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { AUTH_TOKEN_KEY, AuthContext } from "./useAuth";
-
-const AUTH_API_BASE = "http://localhost:5000/api/auth";
+import { AUTH_API_BASE } from "../config/api";
 
 function normalizeUser(rawUser) {
   if (!rawUser || typeof rawUser !== "object") return null;

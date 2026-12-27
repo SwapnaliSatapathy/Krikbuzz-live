@@ -9,8 +9,9 @@ import {
   Square,
 } from "lucide-react";
 import { AUTH_TOKEN_KEY, useAuth } from "../context/useAuth";
+import { MATCHES_API_BASE } from "../config/api";
 
-const SIMULATOR_API_BASE = "http://localhost:5000/api/matches/demo";
+const SIMULATOR_API_BASE = `${MATCHES_API_BASE}/demo`;
 const POLL_INTERVAL_MS = 5000;
 
 function getAdminToken(contextToken) {

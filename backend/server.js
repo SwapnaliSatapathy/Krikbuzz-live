@@ -25,10 +25,46 @@ const app = express();
 const httpServer = createServer(app);
 
 const PORT = process.env.PORT || 5000;
+const DEFAULT_FRONTEND_ORIGIN = "http://localhost:5173";
+
+function normalizeOrigin(origin) {
+  return typeof origin === "string" ? origin.trim().replace(/\/+$/, "") : "";
+}
+
+function getAllowedOrigins() {
+  const configured = [
+    process.env.FRONTEND_URL,
+    ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(",") : []),
+  ]
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
+  if (configured.length === 0) {
+    return [DEFAULT_FRONTEND_ORIGIN];
+  }
+
+  return Array.from(new Set(configured));
+}
+
+const allowedOrigins = getAllowedOrigins();
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  return allowedOrigins.includes(normalizeOrigin(origin));
+}
+
+const corsOriginValidator = (origin, callback) => {
+  if (isOriginAllowed(origin)) {
+    callback(null, true);
+    return;
+  }
+
+  callback(new Error(`Origin ${origin} not allowed by CORS`));
+};
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: corsOriginValidator,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   })
@@ -45,8 +81,9 @@ app.use("/api/matches", askMatchRoutes);
 const io = new Server(httpServer, {
   path: "/ws",
   cors: {
-    origin: "http://localhost:5173",
+    origin: corsOriginValidator,
     methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 
@@ -62,6 +99,12 @@ httpServer.on("upgrade", (req, socket, head) => {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
 
   if (pathname === "/ws" && !url.searchParams.has("EIO")) {
+    if (!isOriginAllowed(req.headers.origin)) {
+      socket.write("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
+      socket.destroy();
+      return;
+    }
+
     wss.handleUpgrade(req, socket, head, (ws) => {
       wss.emit("connection", ws, req, url);
     });

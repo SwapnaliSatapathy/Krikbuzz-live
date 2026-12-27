@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { AlertCircle, RefreshCw, Trophy } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import { MATCHES_API_BASE } from "../config/api";
 
-const API_BASE_URL = "http://localhost:5000/api/matches";
+const API_BASE_URL = MATCHES_API_BASE;
 
 export default function Leaderboard({
   matchId = "demo",

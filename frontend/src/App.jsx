@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import axios from "axios";
 import { RotateCcw } from "lucide-react";
 import { connectToMatch } from "./socket";
+import { MATCHES_API_BASE } from "./config/api";
 import useMediaQuery from "./hooks/useMediaQuery";
 import MatchHeader from "./components/MatchHeader";
 import Scoreboard from "./components/Scoreboard";
@@ -41,7 +42,7 @@ import {
 } from "./utils/deliveryDisplay";
 
 const MATCH_ID = "demo";
-const MATCH_API_URL = `http://localhost:5000/api/matches/${MATCH_ID}`;
+const MATCH_API_URL = `${MATCHES_API_BASE}/${MATCH_ID}`;
 const MAX_FEED_BALLS = 100;
 const INITIAL_SYNC_SETTLE_MS = 450;
 const INITIAL_CONNECT_FALLBACK_MS = 900;

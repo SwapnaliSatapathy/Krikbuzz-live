@@ -3,6 +3,7 @@ import {
   RotateCcw,
   WifiOff,
 } from "lucide-react";
+import { API_ORIGIN } from "../config/api";
 
 export function LoadingState() {
   return (
@@ -92,7 +93,7 @@ export function ErrorState({ message, onRetry }) {
       </h1>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
         {message ||
-          "Could not connect to the Krikbuzz Live server at http://localhost:5000."}
+          `Could not connect to the Krikbuzz Live server at ${API_ORIGIN}.`}
       </p>
       {onRetry && (
         <button type="button" onClick={onRetry} className="btn btn-primary mt-6">

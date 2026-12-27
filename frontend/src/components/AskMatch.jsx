@@ -11,8 +11,9 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import { MATCHES_API_BASE } from "../config/api";
 
-const API_BASE_URL = "http://localhost:5000/api/matches";
+const API_BASE_URL = MATCHES_API_BASE;
 const MAX_QUESTION_LENGTH = 500;
 
 const SUGGESTED_QUESTIONS = [

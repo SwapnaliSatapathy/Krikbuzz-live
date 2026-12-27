@@ -10,8 +10,9 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import { MATCHES_API_BASE } from "../config/api";
 
-const API_BASE_URL = "http://localhost:5000/api/matches";
+const API_BASE_URL = MATCHES_API_BASE;
 const PREDICTION_OPTIONS = [
   { value: "0-5", label: "0-5", hint: "Quiet over" },
   { value: "6-10", label: "6-10", hint: "Steady scoring" },
