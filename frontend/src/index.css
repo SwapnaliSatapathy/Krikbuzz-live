@@ -1,0 +1,2007 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Krikbuzz Live — Floodlit Broadcast design system                   */
+/*  Night Navy #07172E · Paper #EEF1F6 · Ball Red #C8102E              */
+/*  Flood Lime #C6F24E · Four Blue #1D5FD1 · Six Purple #6D28D9        */
+/*  Extra Gold #B85A00 · Success Green #17663A                         */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Saira Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #07172e;
+  --color-navy-800: #0a2140;
+  --color-navy-700: #102b4e;
+  --color-paper: #eef1f6;
+  --color-ball: #c8102e;
+  --color-ball-dark: #a60d25;
+  --color-flood: #c6f24e;
+  --color-four: #1d5fd1;
+  --color-six: #6d28d9;
+  --color-extra: #b85a00;
+  --color-extra-ink: #8c4500;
+  --color-extra-light: #e39a45;
+  --color-success: #17663a;
+  --color-muted: #4f6078;
+  --color-line: #d7dfea;
+  --color-bead: #e4e9f1;
+
+  --shadow-card: 0 1px 2px rgba(7, 23, 46, 0.04), 0 14px 34px -22px rgba(7, 23, 46, 0.32);
+  --shadow-float: 0 24px 70px -22px rgba(2, 10, 24, 0.6);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-flood);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-four);
+    outline-offset: 2px;
+  }
+
+  .surface-navy :focus-visible {
+    outline-color: var(--color-flood);
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.12s ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--color-ball);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-ball-dark);
+  }
+
+  .btn-primary:disabled {
+    background: #e2e7ef;
+    color: #8b98aa;
+  }
+
+  .btn-navy {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  .btn-navy:hover:not(:disabled) {
+    background: #0f2a4e;
+  }
+
+  .btn-navy:disabled {
+    background: #e2e7ef;
+    color: #8b98aa;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    border-color: var(--color-line);
+    color: var(--color-navy);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #f7f9fc;
+    border-color: #b6c2d3;
+  }
+
+  .btn-secondary:disabled {
+    background: #f3f5f9;
+    border-color: #e3e8ef;
+    color: #9aa7b8;
+  }
+
+  .btn-on-navy {
+    background: #ffffff;
+    color: var(--color-navy);
+  }
+
+  .btn-on-navy:hover:not(:disabled) {
+    background: #e9eef5;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .btn-lg {
+    min-height: 52px;
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.55rem;
+    color: inherit;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease;
+  }
+
+  /* ---------- Form fields ---------- */
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #aebbcb;
+    border-radius: 0.625rem;
+    background: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  .field::placeholder {
+    color: #74859b;
+  }
+
+  .field:hover:not(:disabled) {
+    border-color: #8ea0b6;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-four);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(29, 95, 209, 0.18);
+  }
+
+  .field:disabled {
+    background: #f1f4f9;
+    color: #7c8ca0;
+    cursor: not-allowed;
+  }
+
+  /* ---------- Surfaces & misc ---------- */
+
+  .card {
+    background: #ffffff;
+    border: 1px solid rgba(215, 223, 234, 0.9);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stadium-arcs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .stadium-arc {
+    position: absolute;
+    left: 50%;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    border: 1.5px solid rgba(198, 242, 78, 0.16);
+  }
+
+  .stadium-arc--a {
+    width: 120vw;
+    height: 96vh;
+    bottom: -64vh;
+  }
+
+  .stadium-arc--b {
+    width: 92vw;
+    height: 78vh;
+    bottom: -56vh;
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .stadium-arc--c {
+    width: 156vw;
+    height: 118vh;
+    bottom: -84vh;
+    border-color: rgba(198, 242, 78, 0.09);
+  }
+
+  /* ---------- Delivery badges ---------- */
+
+  .kb-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .kb-badge--sm {
+    height: 2rem;
+    min-width: 2rem;
+    padding: 0 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .kb-badge--md {
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.55rem;
+    font-size: 1.2rem;
+  }
+
+  .kb-badge--lg {
+    height: 4.25rem;
+    min-width: 4.25rem;
+    padding: 0 0.8rem;
+    font-size: 2.15rem;
+  }
+
+  .kb-badge--xl {
+    height: 5rem;
+    min-width: 5rem;
+    padding: 0 0.9rem;
+    font-size: 2.75rem;
+  }
+
+  /* Fixed-size bead used inside white feed rows (48px, 56px on sm+). */
+  .kb-badge--feed {
+    height: 3rem;
+    min-width: 3rem;
+    padding: 0 0.5rem;
+    font-size: 1.4rem;
+  }
+
+  /* Responsive bead used in the scoreboard over tracker (44px -> 68px). */
+  .kb-badge--tracker {
+    height: 2.875rem;
+    min-width: 2.875rem;
+    padding: 0 0.6rem;
+    font-size: 1.3rem;
+  }
+
+  @media (min-width: 640px) {
+    .kb-badge--feed {
+      height: 3.5rem;
+      min-width: 3.5rem;
+      padding: 0 0.6rem;
+      font-size: 1.7rem;
+    }
+
+    .kb-badge--tracker {
+      height: 4.25rem;
+      min-width: 4.25rem;
+      padding: 0 0.8rem;
+      font-size: 2.15rem;
+    }
+  }
+
+  .kb-badge--square {
+    border-radius: 0.55rem;
+  }
+
+  .kb-badge--neutral {
+    background: var(--color-bead);
+    border-color: #d4dce8;
+    color: var(--color-navy);
+  }
+
+  .kb-badge--four {
+    background: var(--color-four);
+    border-color: rgba(7, 23, 46, 0.08);
+    color: #ffffff;
+  }
+
+  .kb-badge--six {
+    background: var(--color-six);
+    border-color: rgba(7, 23, 46, 0.08);
+    color: #ffffff;
+  }
+
+  .kb-badge--wicket {
+    background: var(--color-ball);
+    border-color: rgba(7, 23, 46, 0.08);
+    color: #ffffff;
+  }
+
+  .kb-badge--extra {
+    background: transparent;
+    border: 1.5px dashed var(--color-extra);
+    color: var(--color-extra);
+  }
+
+  .surface-navy .kb-badge--extra {
+    border-color: var(--color-extra-light);
+    color: var(--color-extra-light);
+    background: rgba(184, 90, 0, 0.14);
+  }
+
+  .surface-navy .kb-badge--wicket {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  /* ---------- Over tracker ---------- */
+
+  .over-bead {
+    transform-origin: center;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .over-bead--new {
+    animation: overBeadPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .over-bead__slot--new {
+    animation: overBeadPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .over-bead__placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 2.875rem;
+    width: 2.875rem;
+    border-radius: 9999px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.36);
+  }
+
+  @media (min-width: 640px) {
+    .over-bead__placeholder {
+      height: 4.25rem;
+      width: 4.25rem;
+    }
+  }
+
+  .over-bead__placeholder.over-bead__placeholder--sm {
+    height: 2rem;
+    width: 2rem;
+    border-width: 1px;
+    border-color: rgba(7, 23, 46, 0.28);
+  }
+
+  /* ---------- Motion primitives ---------- */
+
+  .animate-ball-in {
+    animation: slideInBall 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-highlight-flash {
+    animation: highlightFlash 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-live-beacon {
+    animation: liveBeacon 1.8s ease-in-out infinite;
+  }
+
+  .score-tick {
+    display: inline-block;
+    transform-origin: center;
+    animation: scoreTick 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform;
+  }
+
+  .score-emphasis {
+    transform-origin: center;
+  }
+
+  .score-emphasis--four {
+    animation: scorePopFour 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .score-emphasis--six {
+    animation: scorePopSix 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .score-emphasis--wicket {
+    animation: scorePopWicket 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .feed-row--live {
+    animation: feedRowIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .feed-row--catchup {
+    animation: catchUpPulse 0.7s ease-out both;
+  }
+
+  .tab-panel {
+    animation: tabPanelIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ================================================================ */
+  /*  Live delivery overlay                                            */
+  /* ================================================================ */
+
+  .live-chip-stage {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 6.25rem;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
+  }
+
+  .live-chip {
+    display: flex;
+    width: 100%;
+    max-width: 26rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    background: var(--color-navy);
+    color: #ffffff;
+    box-shadow: 0 18px 50px -12px rgba(2, 10, 24, 0.65);
+    animation:
+      liveChipIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both,
+      liveChipOut 0.24s ease-in calc(var(--chip-duration, 1100ms) - 240ms) both;
+    will-change: transform, opacity;
+  }
+
+  .live-chip--extra {
+    border-color: rgba(227, 154, 69, 0.6);
+    border-left: 3px solid var(--color-extra);
+  }
+
+  .live-chip__ball {
+    width: 1.9rem;
+    height: 1.9rem;
+    flex-shrink: 0;
+    animation: dotBallNudge 0.7s ease-out both;
+  }
+
+  .live-chip__extra-ball {
+    width: 1.7rem;
+    height: 1.7rem;
+    flex-shrink: 0;
+    opacity: 0.9;
+    animation: extraBallDrift 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .delivery-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .delivery-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .scene-mark {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .scene-mark__eyebrow {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-sans);
+    font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+    font-weight: 800;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+
+  .scene-mark__word {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.005em;
+  }
+
+  .scene-mark__meta {
+    position: relative;
+    z-index: 1;
+    margin-top: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 9999px;
+    background: rgba(7, 23, 46, 0.55);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: clamp(0.76rem, 1.4vw, 0.92rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  /* ---------- FOUR ---------- */
+
+  .four-wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 66% 62%, rgba(29, 95, 209, 0.5), rgba(7, 23, 46, 0.8) 56%, rgba(7, 23, 46, 0.92));
+    animation: sceneFade var(--scene-duration, 1120ms) linear both;
+  }
+
+  .four-pitch {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24vh;
+    background: linear-gradient(to top, rgba(4, 14, 30, 0.95), rgba(7, 23, 46, 0.55) 55%, transparent);
+  }
+
+  .four-pitch__crease {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22vh;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2) 12%, rgba(255, 255, 255, 0.28) 88%, transparent);
+  }
+
+  .four-rope {
+    position: absolute;
+    left: 8vw;
+    right: 6vw;
+    bottom: calc(22vh - 2px);
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(29, 95, 209, 0), rgba(120, 166, 255, 0.75) 34%, #ffffff 78%, rgba(29, 95, 209, 0.45));
+    box-shadow: 0 0 24px rgba(29, 95, 209, 0.95);
+    transform-origin: left center;
+    animation: fourRope var(--scene-duration, 1120ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .four-ball {
+    position: absolute;
+    left: 0;
+    bottom: calc(22vh + 6px);
+    width: clamp(190px, 25vw, 330px);
+    aspect-ratio: 420 / 200;
+    z-index: 3;
+    animation: fourTravel var(--scene-duration, 1120ms) cubic-bezier(0.22, 0.62, 0.3, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .four-ball img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .four-sweep {
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: 0;
+    z-index: 2;
+    width: 34vw;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(29, 95, 209, 0.5) 35%,
+      rgba(190, 216, 255, 0.92) 55%,
+      rgba(29, 95, 209, 0.5) 72%,
+      transparent
+    );
+    animation: fourSweep var(--scene-duration, 1120ms) cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  }
+
+  .four-mark {
+    animation: fourMarkWindow var(--scene-duration, 1120ms) linear both;
+  }
+
+  .four-mark__slab {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 80vw;
+    max-width: 1120px;
+    height: clamp(6.5rem, 20vh, 12rem);
+    transform: translate(-50%, -50%) skewY(-3deg);
+    background: linear-gradient(100deg, #1449a8, #1d5fd1 42%, #2f74ea 62%, #174fb5);
+    border-top: 4px solid #ffffff;
+    border-bottom: 4px solid #ffffff;
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.7),
+      0 0 90px rgba(29, 95, 209, 0.65);
+    animation: fourSlabIn 620ms cubic-bezier(0.16, 0.9, 0.24, 1) both;
+  }
+
+  .four-mark .scene-mark__eyebrow {
+    color: #dbe7ff;
+    margin-bottom: 0.1em;
+  }
+
+  .four-mark .scene-mark__word {
+    color: #ffffff;
+    font-size: clamp(5rem, 21vw, 13rem);
+    text-shadow:
+      0 6px 0 rgba(7, 23, 46, 0.38),
+      0 18px 50px rgba(7, 23, 46, 0.5);
+    animation: wordSlam 0.46s cubic-bezier(0.16, 1.18, 0.3, 1) both;
+  }
+
+  /* ---------- SIX ---------- */
+
+  .delivery-scene--six {
+    animation: sixShake 0.5s ease-out 0.52s both;
+  }
+
+  .six-wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 38%, rgba(109, 40, 217, 0.64), rgba(30, 14, 66, 0.92) 55%, rgba(7, 13, 31, 0.97));
+    animation: sceneFade var(--scene-duration, 1800ms) linear both;
+  }
+
+  .six-arc {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgba(198, 242, 78, 0.34);
+    transform: translateX(-50%);
+    animation: sixArc var(--scene-duration, 1800ms) ease-out both;
+  }
+
+  .six-arc--a {
+    width: 132vw;
+    height: 76vh;
+    bottom: -46vh;
+    box-shadow: 0 0 60px rgba(198, 242, 78, 0.12);
+  }
+
+  .six-arc--b {
+    width: 96vw;
+    height: 54vh;
+    bottom: -32vh;
+    border-color: rgba(255, 255, 255, 0.16);
+    animation-delay: 60ms;
+  }
+
+  .six-beam {
+    position: absolute;
+    top: -12vh;
+    z-index: 1;
+    width: 24vw;
+    height: 82vh;
+    background: linear-gradient(to bottom, rgba(198, 242, 78, 0.42), rgba(198, 242, 78, 0.08) 46%, transparent 76%);
+    opacity: 0;
+    animation: sixBeam var(--scene-duration, 1800ms) ease-out both;
+  }
+
+  .six-beam--l {
+    left: 7vw;
+    transform: rotate(24deg);
+    transform-origin: top center;
+  }
+
+  .six-beam--r {
+    right: 7vw;
+    transform: rotate(-24deg);
+    transform-origin: top center;
+    animation-delay: 70ms;
+  }
+
+  .six-flight {
+    position: absolute;
+    left: 16vw;
+    top: 72vh;
+    z-index: 3;
+    width: 72px;
+    height: 72px;
+    animation: sixFlight 1150ms cubic-bezier(0.25, 0.55, 0.3, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .six-flight__trail {
+    position: absolute;
+    top: 0;
+    left: -115px;
+    width: 151px;
+    height: 72px;
+    max-width: none;
+    opacity: 0.95;
+  }
+
+  .six-flight__ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 72px;
+    animation: sixSpin 0.62s linear infinite;
+  }
+
+  .six-particles {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    z-index: 2;
+    width: clamp(320px, 52vw, 720px);
+    height: auto;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: sixParticles 1500ms ease-out both;
+    will-change: transform, opacity;
+  }
+
+  .six-mark {
+    animation: sixMarkWindow var(--scene-duration, 1800ms) linear both;
+  }
+
+  .six-mark__slab {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 118vw;
+    height: clamp(8rem, 26vh, 15rem);
+    transform: translate(-50%, -50%) rotate(-4deg);
+    background: linear-gradient(100deg, #4c1bb8, #6d28d9 45%, #7c3aed 60%, #5220c4);
+    border-top: 5px solid var(--color-flood);
+    border-bottom: 5px solid var(--color-flood);
+    box-shadow:
+      0 34px 90px -18px rgba(0, 0, 0, 0.78),
+      0 0 110px rgba(109, 40, 217, 0.72);
+    animation: sixSlabIn 700ms cubic-bezier(0.16, 0.9, 0.24, 1) both;
+  }
+
+  .six-mark .scene-mark__eyebrow {
+    color: var(--color-flood);
+    margin-bottom: 0.12em;
+    text-shadow: 0 2px 12px rgba(7, 23, 46, 0.55);
+  }
+
+  .six-mark .scene-mark__word {
+    color: #ffffff;
+    font-size: clamp(7rem, 33vw, 21rem);
+    text-shadow:
+      0.055em 0.055em 0 rgba(198, 242, 78, 0.94),
+      0 0 60px rgba(198, 242, 78, 0.26);
+    animation: sixWordSlam 0.56s cubic-bezier(0.16, 1.16, 0.3, 1) both;
+  }
+
+  .six-mark .scene-mark__meta {
+    border-color: rgba(198, 242, 78, 0.45);
+    background: rgba(7, 23, 46, 0.68);
+  }
+
+  .six-mark__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-flood);
+  }
+
+  /* ---------- WICKET ---------- */
+
+  .wicket-wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(200, 16, 46, 0.44), rgba(7, 23, 46, 0.88) 52%, rgba(4, 13, 28, 0.96));
+    animation: sceneFade var(--scene-duration, 1600ms) linear both;
+  }
+
+  .wicket-stumps {
+    position: absolute;
+    left: 50%;
+    bottom: 7vh;
+    z-index: 2;
+    width: clamp(84px, 11vw, 132px);
+    aspect-ratio: 2 / 3;
+    transform: translateX(-50%);
+    animation: wicketStumpsShake var(--scene-duration, 1600ms) ease-out both;
+    will-change: transform;
+  }
+
+  .wicket-stumps img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wicket-stumps__intact {
+    animation: wicketIntact var(--scene-duration, 1600ms) linear both;
+  }
+
+  .wicket-stumps__bare {
+    opacity: 0;
+    animation: wicketBare var(--scene-duration, 1600ms) linear both;
+  }
+
+  .wicket-bails {
+    opacity: 0;
+    transform-origin: 50% 12%;
+    animation: wicketBailsFly var(--scene-duration, 1600ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .wicket-ball {
+    position: absolute;
+    left: 50%;
+    bottom: calc(7vh + 11vh);
+    z-index: 3;
+    width: clamp(160px, 21vw, 250px);
+    aspect-ratio: 420 / 200;
+    animation: wicketBall var(--scene-duration, 1600ms) cubic-bezier(0.3, 0.6, 0.4, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .wicket-ball img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wicket-particles {
+    position: absolute;
+    left: 50%;
+    bottom: 4vh;
+    z-index: 4;
+    width: clamp(280px, 40vw, 520px);
+    height: auto;
+    opacity: 0;
+    transform: translateX(-50%);
+    animation: wicketParticles var(--scene-duration, 1600ms) ease-out both;
+    will-change: transform, opacity;
+  }
+
+  .wicket-restrained {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .wicket-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(58vw, 420px);
+    aspect-ratio: 1;
+    border: 2px solid rgba(200, 16, 46, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: wicketRing 0.95s ease-out both;
+  }
+
+  .wicket-ring--two {
+    border-color: rgba(255, 255, 255, 0.22);
+    animation-delay: 0.12s;
+  }
+
+  .wicket-particles--soft {
+    top: 50%;
+    bottom: auto;
+    width: min(70vw, 460px);
+    animation: wicketSoftParticles 1.25s ease-out both;
+  }
+
+  .wicket-mark {
+    animation: wicketMarkWindow var(--scene-duration, 1600ms) linear both;
+  }
+
+  .wicket-mark__slab {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 900px);
+    height: clamp(5.5rem, 17vh, 10rem);
+    transform: translate(-50%, -50%) skewY(-2.5deg);
+    background: linear-gradient(100deg, #9c0c24, #c8102e 45%, #e02444 60%, #a80d26);
+    border-top: 4px solid rgba(255, 255, 255, 0.92);
+    border-bottom: 4px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.72),
+      0 0 90px rgba(200, 16, 46, 0.58);
+    animation: wicketSlabIn 520ms cubic-bezier(0.16, 0.9, 0.24, 1) both;
+  }
+
+  .wicket-mark .scene-mark__eyebrow {
+    color: var(--color-flood);
+    margin-bottom: 0.1em;
+    text-shadow: 0 2px 12px rgba(7, 23, 46, 0.55);
+  }
+
+  .wicket-mark .scene-mark__word {
+    color: #ffffff;
+    font-size: clamp(3.5rem, 13vw, 9rem);
+    text-shadow:
+      0 5px 0 rgba(7, 23, 46, 0.35),
+      0 16px 42px rgba(7, 23, 46, 0.5);
+    animation: wordSlam 0.42s cubic-bezier(0.16, 1.16, 0.3, 1) both;
+    animation-delay: 0.04s;
+  }
+
+  /* ---------- Over completion toast ---------- */
+
+  .over-toast-stage {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 6.25rem;
+    z-index: 45;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
+  }
+
+  .over-toast {
+    display: flex;
+    max-width: calc(100vw - 2rem);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: #ffffff;
+    color: var(--color-navy);
+    box-shadow: 0 18px 46px -16px rgba(7, 23, 46, 0.45);
+    animation:
+      overToastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both,
+      overToastOut 0.3s ease-in calc(var(--toast-duration, 1700ms) - 300ms) both;
+    will-change: transform, opacity;
+  }
+
+  .over-toast__tag {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 9999px;
+    background: var(--color-navy);
+    color: var(--color-flood);
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .over-toast__text {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .over-toast__beads {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .over-toast__bead {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--color-navy);
+    transform-origin: center;
+    animation: overBeadFill 0.3s ease-out both;
+    animation-delay: calc(var(--bead-i, 0) * 70ms + 120ms);
+  }
+
+  /* ---------- Tab bar ---------- */
+
+  .tab-strip {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 0.9rem;
+    background: #e3e8f0;
+  }
+
+  .tab-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0.5rem 0.5rem;
+    border-radius: 0.65rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--color-navy);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -12px rgba(7, 23, 46, 0.7);
+  }
+}
+
+/* ================================================================== */
+/*  Keyframes                                                          */
+/* ================================================================== */
+
+@keyframes slideInBall {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes highlightFlash {
+  0% {
+    box-shadow:
+      0 0 0 1px rgba(198, 242, 78, 0.85),
+      0 0 38px -4px rgba(198, 242, 78, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(198, 242, 78, 0.16),
+      0 24px 60px -24px rgba(2, 10, 24, 0.6);
+  }
+}
+
+@keyframes liveBeacon {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes scoreTick {
+  0% {
+    opacity: 0.6;
+    transform: translateY(0.08em) scale(0.93);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scorePopFour {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.055);
+    text-shadow: 0 0 36px rgba(29, 95, 209, 0.9);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(29, 95, 209, 0);
+  }
+}
+
+@keyframes scorePopSix {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.07);
+    text-shadow: 0 0 46px rgba(109, 40, 217, 0.95);
+  }
+  60% {
+    transform: scale(1.025);
+    text-shadow: 0 0 30px rgba(109, 40, 217, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(109, 40, 217, 0);
+  }
+}
+
+@keyframes scorePopWicket {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.05);
+    text-shadow: 0 0 34px rgba(200, 16, 46, 0.85);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(200, 16, 46, 0);
+  }
+}
+
+@keyframes overBeadPop {
+  0% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.55);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes feedRowIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes catchUpPulse {
+  0% {
+    box-shadow: inset 3px 0 0 var(--color-flood), 0 0 0 0 rgba(198, 242, 78, 0.55);
+  }
+  100% {
+    box-shadow: inset 3px 0 0 var(--color-flood), 0 0 0 10px rgba(198, 242, 78, 0);
+  }
+}
+
+@keyframes tabPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Overlay non-major chips ---------- */
+
+@keyframes liveChipIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes liveChipOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@keyframes dotBallNudge {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.7);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes extraBallDrift {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px) rotate(-12deg) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: translateX(2px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(8px) rotate(8deg) scale(0.96);
+  }
+}
+
+/* ---------- Major scene primitives ---------- */
+
+@keyframes sceneFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fourMarkWindow {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  19%,
+  82% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sixMarkWindow {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  25%,
+  85% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wicketMarkWindow {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  50%,
+  86% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fourSlabIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) skewY(-3deg) scaleX(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewY(-3deg) scaleX(1);
+  }
+}
+
+@keyframes wordSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.55) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sixShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  22% {
+    transform: translate3d(5px, -4px, 0);
+  }
+  44% {
+    transform: translate3d(-4px, 3px, 0);
+  }
+  68% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes sixArc {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.86);
+  }
+  22% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.12);
+  }
+}
+
+@keyframes sixBeam {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.82;
+  }
+  34% {
+    opacity: 0.36;
+  }
+  55% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sixSlabIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-4deg) scaleX(0.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-4deg) scaleX(1);
+  }
+}
+
+@keyframes sixWordSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Curved aerial flight: rises from the bowler's end, arcs high over the
+   field and sails out beyond the top-right boundary. */
+@keyframes sixFlight {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(-10deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(16vw, -30vh, 0) scale(0.84) rotate(70deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(42vw, -60vh, 0) scale(1.02) rotate(190deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(72vw, -84vh, 0) scale(0.96) rotate(310deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(98vw, -112vh, 0) scale(0.55) rotate(400deg);
+  }
+}
+
+@keyframes sixSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sixParticles {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  36% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.05) rotate(14deg);
+  }
+  66% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.18) rotate(28deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.32) rotate(42deg);
+  }
+}
+
+/* ---------- FOUR keyframes ---------- */
+
+@keyframes fourTravel {
+  0% {
+    opacity: 0;
+    transform: translate3d(-36vw, 0, 0) scale(0.62) rotate(-3deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  52% {
+    transform: translate3d(42vw, -1.4vh, 0) scale(1.02) rotate(1.5deg);
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(72vw, 0, 0) scale(1.08) rotate(2deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(108vw, 0, 0) scale(0.94) rotate(2deg);
+  }
+}
+
+@keyframes fourRope {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scaleX(0.18);
+  }
+  52% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  68% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fourSweep {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translate3d(-46vw, 0, 0) skewX(-24deg);
+  }
+  48% {
+    opacity: 0.95;
+  }
+  66% {
+    opacity: 0.95;
+    transform: translate3d(112vw, 0, 0) skewX(-24deg);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate3d(118vw, 0, 0) skewX(-24deg);
+  }
+}
+
+/* ---------- WICKET keyframes ---------- */
+
+@keyframes wicketIntact {
+  0%,
+  39% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wicketBare {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wicketBailsFly {
+  0%,
+  39% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  41% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(-10%) scale(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34%) scale(1.34);
+  }
+}
+
+@keyframes wicketStumpsShake {
+  0%,
+  39% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  42% {
+    transform: translateX(calc(-50% + 5px)) rotate(2.4deg);
+  }
+  46% {
+    transform: translateX(calc(-50% - 4px)) rotate(-1.8deg);
+  }
+  51% {
+    transform: translateX(calc(-50% + 2px)) rotate(1deg);
+  }
+  58%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+@keyframes wicketBall {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(-50vw - 24%), 6vh, 0) scale(0.7) rotate(-4deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(-170%, 1.6vh, 0) scale(0.9) rotate(0deg);
+  }
+  41% {
+    opacity: 1;
+    transform: translate3d(-76.19%, 0, 0) scale(0.96) rotate(1.5deg);
+  }
+  43% {
+    opacity: 1;
+    transform: translate3d(-74%, -0.4vh, 0) scale(0.94) rotate(2deg);
+  }
+  48% {
+    opacity: 0;
+    transform: translate3d(-96%, -5vh, 0) scale(0.82) rotate(14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-100%, -8vh, 0) scale(0.8);
+  }
+}
+
+@keyframes wicketParticles {
+  0%,
+  39% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.35) rotate(0deg);
+  }
+  43% {
+    opacity: 1;
+    transform: translateX(-50%) scale(0.82) rotate(8deg);
+  }
+  62% {
+    opacity: 0.85;
+    transform: translateX(-50%) scale(1.06) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.24) rotate(38deg);
+  }
+}
+
+@keyframes wicketRing {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+@keyframes wicketSoftParticles {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  30% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes wicketSlabIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) skewY(-2.5deg) scaleX(0.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewY(-2.5deg) scaleX(1);
+  }
+}
+
+/* ---------- Over completion toast keyframes ---------- */
+
+@keyframes overToastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overToastOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes overBeadFill {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================================================================== */
+/*  Responsive tweaks                                                  */
+/* ================================================================== */
+
+/* Below lg the fixed bottom tab bar occupies ~72px, so floating chips and
+   the over toast sit above it; on desktop they drop to the bottom edge. */
+@media (min-width: 1024px) {
+  .live-chip-stage,
+  .over-toast-stage {
+    bottom: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .six-flight {
+    left: 14vw;
+    top: 70vh;
+    width: 54px;
+    height: 54px;
+  }
+
+  .six-flight__trail {
+    left: -86px;
+    width: 113px;
+    height: 54px;
+  }
+
+  .six-flight__ball {
+    width: 54px;
+    height: 54px;
+  }
+
+  .over-toast {
+    gap: 0.6rem;
+    padding-right: 0.75rem;
+  }
+
+  .over-toast__text {
+    font-size: 0.72rem;
+  }
+
+  .kb-badge--feed {
+    height: 3.5rem;
+    min-width: 3.5rem;
+    padding: 0 0.6rem;
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .over-toast__beads {
+    display: none;
+  }
+
+  .six-flight {
+    left: 12vw;
+    top: 68vh;
+    width: 48px;
+    height: 48px;
+  }
+
+  .six-flight__trail {
+    left: -76px;
+    width: 100px;
+    height: 48px;
+  }
+
+  .six-flight__ball {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ================================================================== */
+/*  Reduced motion                                                     */
+/* ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ball-in,
+  .animate-highlight-flash,
+  .animate-live-beacon,
+  .animate-spin,
+  .animate-pulse,
+  .score-tick,
+  .score-emphasis--four,
+  .score-emphasis--six,
+  .score-emphasis--wicket,
+  .over-bead--new,
+  .over-bead__slot--new,
+  .feed-row--live,
+  .feed-row--catchup,
+  .tab-panel,
+  .live-chip,
+  .over-toast,
+  .over-toast__bead,
+  .four-wash,
+  .six-wash,
+  .wicket-wash,
+  .four-mark,
+  .six-mark,
+  .wicket-mark,
+  .four-mark__slab,
+  .four-mark .scene-mark__word,
+  .six-mark__slab,
+  .six-mark .scene-mark__word,
+  .wicket-mark__slab,
+  .wicket-mark .scene-mark__word,
+  .four-ball,
+  .four-rope,
+  .four-sweep,
+  .six-flight,
+  .six-flight__ball,
+  .six-particles,
+  .six-beam,
+  .six-arc,
+  .delivery-scene--six,
+  .wicket-ball,
+  .wicket-stumps,
+  .wicket-stumps__intact,
+  .wicket-stumps__bare,
+  .wicket-bails,
+  .wicket-particles,
+  .wicket-ring,
+  .live-chip__ball,
+  .live-chip__extra-ball {
+    animation: none !important;
+  }
+
+  .four-ball,
+  .four-rope,
+  .four-sweep,
+  .six-flight,
+  .six-particles,
+  .six-beam,
+  .six-arc,
+  .wicket-ball,
+  .wicket-bails,
+  .wicket-particles,
+  .wicket-ring,
+  .wicket-stumps__intact {
+    display: none !important;
+  }
+
+  .four-wash,
+  .six-wash,
+  .wicket-wash,
+  .four-mark,
+  .six-mark,
+  .wicket-mark,
+  .over-toast,
+  .live-chip {
+    opacity: 1 !important;
+  }
+
+  .wicket-stumps {
+    opacity: 1;
+  }
+
+  .wicket-stumps__bare {
+    opacity: 1;
+  }
+
+  .four-mark__slab {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewY(-3deg);
+  }
+
+  .six-mark__slab {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+
+  .wicket-mark__slab {
+    opacity: 1;
+    transform: translate(-50%, -50%) skewY(-2.5deg);
+  }
+
+  .over-toast__bead {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn,
+  .over-bead,
+  .tab-btn,
+  .field {
+    transition: none !important;
+  }
+}
