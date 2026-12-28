@@ -1,4 +1,5 @@
 
+import { randomUUID } from "node:crypto";
 import Match from "../models/Match.js";
 import Ball from "../models/Ball.js";
 import {
@@ -11,6 +12,11 @@ import {
   generateLocalCommentary,
   queueCommentary,
 } from "../services/commentaryService.js";
+import {
+  acquireSimulatorLease,
+  isDuplicateKeyError,
+  releaseSimulatorLease,
+} from "./simulatorLock.js";
 
 // Simulator lifecycle state
 let simulatorTimer = null;
@@ -19,8 +25,76 @@ let simulatorProcessing = false;
 let simulatorStartPromise = null;
 let simulatorActive = false;
 let simulatorRunId = 0;
+let simulatorLeaseStatus = "idle";
 
 const SIMULATOR_INTERVAL = 2500;
+const SIMULATOR_INSTANCE_ID = randomUUID();
+
+// Each simulator run uses its own lease owner so that a stale in-flight run
+// can never release (or be mistaken for) a newer run in the same process.
+const getRunOwner = (runId) => `${SIMULATOR_INSTANCE_ID}:${runId}`;
+
+const releaseRunLease = (runId) => {
+  releaseSimulatorLease({
+    matchId: "demo",
+    owner: getRunOwner(runId),
+  }).catch((error) => {
+    console.error("Simulator lease release failed:", error.message);
+  });
+};
+
+// Highest sequence actually stored for a match. Uses the existing
+// { matchId, seq } index, so no new index or collection is required.
+export const getLatestPersistedSeq = async (
+  matchId = "demo",
+  BallModel = Ball
+) => {
+  const latestBall = await BallModel.findOne({ matchId })
+    .sort({ seq: -1 })
+    .select("seq")
+    .lean();
+
+  return Number(latestBall?.seq) || 0;
+};
+
+// The next sequence is always strictly greater than both the stored counter
+// and every delivery that already exists for the match.
+export const computeNextSequence = (lastBallSeq, latestPersistedSeq) =>
+  Math.max(Number(lastBallSeq) || 0, Number(latestPersistedSeq) || 0) + 1;
+
+/**
+ * Insert a delivery. If the sequence was already taken by another writer
+ * (rolling deploy overlap, crash recovery, manual/legacy writer), never retry
+ * the same sequence: raise lastBallSeq past the persisted maximum with $max
+ * (so it can never move backwards) and let the next tick continue from there.
+ */
+export const insertBallSafely = async ({
+  ball,
+  matchId = "demo",
+  BallModel = Ball,
+  MatchModel = Match,
+}) => {
+  try {
+    await BallModel.create(ball);
+    return { inserted: true, seq: ball.seq };
+  } catch (error) {
+    if (!isDuplicateKeyError(error)) throw error;
+
+    const latestPersistedSeq = await getLatestPersistedSeq(matchId, BallModel);
+    const resyncedSeq = Math.max(Number(ball.seq) || 0, latestPersistedSeq);
+
+    await MatchModel.updateOne(
+      { matchId },
+      { $max: { lastBallSeq: resyncedSeq } }
+    );
+
+    console.warn(
+      `Simulator skipped duplicate sequence ${ball.seq} for match ${matchId}; lastBallSeq resynced to ${resyncedSeq}.`
+    );
+
+    return { inserted: false, seq: ball.seq, resyncedSeq };
+  }
+};
 
 const generateDelivery = () => {
   const random = Math.random();
@@ -90,20 +164,44 @@ const initializeMatch = async () => {
   let match = await Match.findOne({ matchId: "demo" });
 
   if (!match) {
-    match = await Match.create({
-      matchId: "demo",
-      teamA: {
-        name: "India",
-        shortName: "IND",
-      },
-      teamB: {
-        name: "Australia",
-        shortName: "AUS",
-      },
-      status: "live",
-    });
+    try {
+      match = await Match.create({
+        matchId: "demo",
+        teamA: {
+          name: "India",
+          shortName: "IND",
+        },
+        teamB: {
+          name: "Australia",
+          shortName: "AUS",
+        },
+        status: "live",
+      });
 
-    console.log("Demo match created!");
+      console.log("Demo match created!");
+    } catch (error) {
+      // Another instance booting at the same time created the demo match.
+      if (!isDuplicateKeyError(error)) throw error;
+      match = await Match.findOne({ matchId: "demo" });
+    }
+  }
+
+  // Reconcile the stored counter with the deliveries that actually exist, so
+  // a crash/restart between the ball insert and the match save cannot leave
+  // lastBallSeq pointing at a sequence that is already stored (which would
+  // otherwise repeat E11000 on every tick).
+  const latestPersistedSeq = await getLatestPersistedSeq("demo");
+
+  if (match && latestPersistedSeq > (Number(match.lastBallSeq) || 0)) {
+    match = await Match.findOneAndUpdate(
+      { matchId: "demo" },
+      { $max: { lastBallSeq: latestPersistedSeq } },
+      { new: true }
+    );
+
+    console.log(
+      `Simulator sequence resynced from persisted deliveries: lastBallSeq=${latestPersistedSeq}`
+    );
   }
 
   return match;
@@ -207,23 +305,33 @@ const startNextDelivery = async (io, runId) => {
   const delivery = generateDelivery();
   const fallbackCommentary = generateLocalCommentary(delivery);
 
-  const seq = match.lastBallSeq + 1;
+  // Derive the next sequence from both the stored counter and the highest
+  // sequence actually persisted for this match, so a stale counter (crash,
+  // restart, overlapped deploy) can never make us reuse an existing seq.
+  const persistedSeq = await getLatestPersistedSeq("demo");
+  const seq = computeNextSequence(match.lastBallSeq, persistedSeq);
   const over = match.currentOver;
   const ball = match.currentBall + 1;
 
   if (!isRunCurrent(runId)) return;
 
-  // Save the delivery and fallback commentary immediately
-  await Ball.create({
-    matchId: "demo",
-    cycle,
-    seq,
-    innings,
-    over,
-    ball,
-    ...delivery,
-    commentary: fallbackCommentary,
+  // Save the delivery and fallback commentary immediately. If another writer
+  // already claimed this sequence, the helper resyncs lastBallSeq instead of
+  // retrying the same sequence.
+  const insertResult = await insertBallSafely({
+    ball: {
+      matchId: "demo",
+      cycle,
+      seq,
+      innings,
+      over,
+      ball,
+      ...delivery,
+      commentary: fallbackCommentary,
+    },
   });
+
+  if (!insertResult.inserted) return;
 
   // Update the score
   battingTeam.score += delivery.runs;
@@ -342,6 +450,33 @@ const scheduleNextTick = (runId, delay = SIMULATOR_INTERVAL) => {
     const startedAt = Date.now();
 
     try {
+      // Only the process holding the live lease for this match generates
+      // deliveries. Every tick renews the lease, so a crashed or redeployed
+      // instance hands over automatically once its lease expires.
+      const hasLease = await acquireSimulatorLease({
+        matchId: "demo",
+        owner: getRunOwner(runId),
+      });
+
+      if (!isRunCurrent(runId)) return;
+
+      if (!hasLease) {
+        if (simulatorLeaseStatus !== "standby") {
+          simulatorLeaseStatus = "standby";
+          console.log(
+            "Simulator standby: another instance holds the active lease for match demo."
+          );
+        }
+        return;
+      }
+
+      if (simulatorLeaseStatus === "standby") {
+        console.log(
+          "Simulator acquired the match lease for demo; resuming deliveries."
+        );
+      }
+      simulatorLeaseStatus = "leader";
+
       await startNextDelivery(simulatorIO, runId);
     } catch (error) {
       console.error("Simulator error:", error.message);
@@ -350,14 +485,17 @@ const scheduleNextTick = (runId, delay = SIMULATOR_INTERVAL) => {
       if (isRunCurrent(runId)) {
         const elapsed = Date.now() - startedAt;
         scheduleNextTick(runId, Math.max(0, SIMULATOR_INTERVAL - elapsed));
+      } else {
+        // Stopped while this tick was in flight: drop this run's lease.
+        releaseRunLease(runId);
       }
     }
   }, delay);
 };
 
-// Start the simulator (singleton)
+// Start the simulator (singleton per process; one leader per match across processes)
 export const startMatchSimulator = async (io) => {
-  if (simulatorActive && simulatorTimer) {
+  if (simulatorActive && (simulatorTimer || simulatorProcessing)) {
     return {
       running: true,
       message: "Simulator is already running.",
@@ -370,6 +508,7 @@ export const startMatchSimulator = async (io) => {
 
   simulatorIO = io;
   simulatorActive = true;
+  simulatorLeaseStatus = "idle";
   const runId = ++simulatorRunId;
 
   simulatorStartPromise = (async () => {
@@ -408,8 +547,11 @@ export const startMatchSimulator = async (io) => {
 
 // Stop the simulator
 export const stopMatchSimulator = () => {
+  const previousRunId = simulatorRunId;
+
   simulatorActive = false;
   simulatorRunId += 1;
+  simulatorLeaseStatus = "idle";
 
   if (simulatorTimer) {
     clearTimeout(simulatorTimer);
@@ -417,6 +559,12 @@ export const stopMatchSimulator = () => {
   }
 
   simulatorIO = null;
+
+  // Release immediately only when no delivery is in progress.
+  // Otherwise, the in-flight tick releases its own lease in finally.
+  if (!simulatorProcessing) {
+    releaseRunLease(previousRunId);
+  }
 
   console.log("Cricket simulator stopped!");
 
